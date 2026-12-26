@@ -15,7 +15,7 @@
  function applyLanguage(next){
   language=next==='en'?'en':'ru';document.documentElement.lang=language;
   document.querySelectorAll('[data-ru][data-en]').forEach(node=>{node.innerHTML=node.getAttribute('data-'+language);});
-  ['content','aria-label','placeholder','alt','src'].forEach(attr=>document.querySelectorAll('[data-'+attr+'-ru][data-'+attr+'-en]').forEach(node=>node.setAttribute(attr,node.getAttribute('data-'+attr+'-'+language))));
+  ['content','aria-label','placeholder','alt','src','href'].forEach(attr=>document.querySelectorAll('[data-'+attr+'-ru][data-'+attr+'-en]').forEach(node=>node.setAttribute(attr,node.getAttribute('data-'+attr+'-'+language))));
   document.querySelectorAll('[data-language]').forEach(link=>link.setAttribute('aria-current',String(link.dataset.language===language)));
   images.forEach((img,index)=>{img.alt=localized(index).alt;});
   render();
@@ -26,7 +26,8 @@
   if(language===link.dataset.language)return;
   applyLanguage(link.dataset.language);
   const url=new URL(link.href,window.location.href);url.hash=window.location.hash;
-  history.pushState(null,'',url.href);
+  try { history.pushState(null,"",url.href); }
+  catch(error) { if(location.protocol!=="file:")throw error; }
  }));
  window.addEventListener('popstate',()=>{states[current].value=$('answer').value;applyLanguage(window.location.pathname.endsWith('/en.html')?'en':'ru');});
  // Keep every decoded image mounted: switching tasks makes no new request.
@@ -115,6 +116,7 @@
   const target=$(id);if(!target)return;
   event.preventDefault();
   if(window.location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
   const highlightTarget=target;
   navigateTo(target,highlightTarget);
  }));

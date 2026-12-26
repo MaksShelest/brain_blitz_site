@@ -84,3 +84,157 @@
 /* Keep the task number and completion mark in the existing two-line layout. */
 .puzzle-tab .puzzle-tab-label{color:inherit;font:inherit;line-height:1.6}
 .puzzle-tab.solved .puzzle-tab-label{color:var(--success);font-weight:700}
+
+/* Premium and shared document links */
+.nav-premium, .mail, .premium-strip h2 span, [data-price], .benefits svg {color:var(--accent)}
+.nav-premium[aria-current]{text-decoration:underline;text-underline-offset:7px}
+.mail{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
+.document-links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#bebebe}
+.document-links a{padding:5px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#666}
+.document-links a:hover,.mail:hover{color:var(--accent);text-decoration-color:currentColor}
+footer{flex-wrap:wrap;gap:16px 30px}
+footer .document-links a{margin:0}
+.premium-strip,.premium-hero,.benefits,.support,.legal-body{display:grid;align-items:center}
+.premium-strip,.product,.legal,footer{overflow-wrap:anywhere}
+.premium-strip{grid-template-columns:18% 1fr auto;gap:30px;border-top:1px solid var(--line);padding-block:46px;margin-bottom:36px}
+.premium-strip img,.premium-hero img{display:block;width:100%;height:auto}
+.premium-strip h2,.support h2,.legal h2{font-size:clamp(28px,3vw,38px);font-weight:500;line-height:1.15;letter-spacing:-.03em;margin:0}
+.premium-strip p,.benefits p,.support p,.lead,.availability{color:#b5b5b5;margin:12px 0}
+.premium-strip p{max-width:54ch}
+.strip-price,.price-line{display:flex;align-items:center;gap:16px;font-size:14px}
+[data-price]{font:500 32px/1.2 Jura,Arial,sans-serif;white-space:nowrap;letter-spacing:-.03em}
+.strip-action small{display:block;text-align:center;margin-top:12px;color:#bbb}
+.premium-strip .document-links{margin-top:14px}
+.premium-hero{grid-template-columns:1.25fr 1fr;padding-block:64px 72px;gap:40px}
+.premium-hero .eyebrow,.premium-hero h1{margin-bottom:20px}
+.premium-hero h1{font-size:clamp(42px,4.55vw,65px)}
+.lead{font-size:18px;max-width:48ch}
+.price-line{margin:30px 0 20px;gap:22px}
+.price-line [data-price]{font-size:54px}
+.price-line div{border-left:1px solid #484848;padding-left:22px}
+.availability{font-size:15px;margin-bottom:26px}
+.availability strong{color:var(--text);font-weight:550}
+.benefits{grid-template-columns:repeat(3,1fr);align-items:start;gap:5%;border-block:1px solid var(--line);padding-block:46px}
+.product h3{font-size:24px;line-height:1.25;margin:15px 0 0;font-weight:550}
+.benefits p:last-child{margin-bottom:0}
+.support{grid-template-columns:2fr 3fr;gap:7%;align-items:start;padding-block:70px}
+.support .document-links{margin-top:24px}
+.support h3{margin-top:32px}
+.support h3:first-child{margin-top:0}
+.support p:last-child{margin-bottom:0}
+@media(max-width:1050px){
+ .site-header>.brand{font-size:19px;gap:8px}
+ .site-header nav{gap:14px;font-size:13px}
+ .site-header .nav-download{padding-inline:13px}
+ .premium-strip{grid-template-columns:1fr auto}
+ .premium-strip img{display:none}
+ .premium-hero{gap:10px}
+ .benefits{gap:3%}
+ footer .document-links{width:100%}
+}
+@media(max-width:900px){
+ .site-header nav>a:first-child,.site-header nav>a:nth-child(2){display:none}
+ .premium-hero h1 span{display:block}
+ .premium-hero{grid-template-columns:1.2fr 1fr}
+ .benefits{gap:22px}
+ .about{grid-template-columns:1fr}
+ .about-heading>p:last-child{max-width:56ch}
+}
+@media(max-width:760px){
+ .site-header>.brand{font-size:18px}
+ .premium-strip,.premium-hero,.benefits,.support{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:38px}
+ .premium-strip{margin-bottom:16px}
+ .strip-action{justify-self:start}
+ .strip-action small{text-align:left}
+ .premium-hero{position:relative;display:block}
+ .premium-hero img{position:absolute;width:34%;max-width:162px;top:24px;right:0}
+ .premium-hero h1{font-size:clamp(33px,8.8vw,48px);margin-bottom:24px}
+ .premium-hero .eyebrow{margin-bottom:12px;font-size:10px}
+ .lead{font-size:16px}
+ .price-line{gap:14px;margin:22px 0 18px;font-size:13px}
+ .price-line div{padding-left:14px}
+ .price-line [data-price]{font-size:42px}
+ .benefits article{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+ .benefits p{grid-column:1/-1;margin:0}
+ .benefits h3{margin:0}
+ .support .document-links{margin-top:14px}
+}
+@media(max-width:580px){
+ .site-header{height:auto;min-height:76px;flex-wrap:wrap;padding:16px 0;gap:10px}
+ .site-header nav{display:flex;align-items:center}
+ .site-header nav .nav-download{display:none}
+ .site-header>.brand{font-size:clamp(14px,3.8vw,18px);gap:6px}
+ .site-header .nav-premium{padding-block:9px}
+ .feature-grid{grid-template-columns:1fr}
+ .premium-hero img{top:48px}
+}
+@media(max-width:355px){
+ .site-header{gap:6px}
+ .site-header .brand-mark{width:26px;height:26px}
+ .site-header nav{font-size:12px}
+ .puzzle-tab{flex-direction:column;gap:0}
+}
+@media(max-width:315px){
+ .site-header nav{order:1;width:100%}
+ .site-header .brand{flex-wrap:wrap}
+ .about::before,.about-heading::before{inset:0}
+ .hero h1,.download-copy h2,.about-heading h2,.premium-hero h1,.legal h1{font-size:clamp(20px,10vw,32px);overflow-wrap:anywhere}
+ .hero-actions .button,.button,.download-section{max-width:100%;padding-inline:8px;overflow-wrap:anywhere}
+ .premium-hero img{display:none}
+ .answer-row,.puzzle-tabs{grid-template-columns:1fr}
+ .challenge-strip,.price-line,.strip-price,.contact-links{flex-wrap:wrap}
+ .price-line div{border:0;padding:0}
+ .challenge-strip>.text-button{white-space:normal}
+ .benefits article{display:block}
+ .player-shell{padding:6px}
+ .puzzle-board{height:180px}
+ .board-tag{font-size:9px}
+ .hero,.download-section,footer,.brand{overflow-wrap:anywhere}
+}
+
+/* Legal reading and paper layout */
+.legal{max-width:1080px;padding-block:56px 86px}
+.legal h1{font-size:clamp(34px,4.5vw,58px);max-width:24ch;margin:0 0 20px}
+.legal-intro{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--line);padding-bottom:32px}
+.legal-intro p{margin:0;color:#bbb;max-width:65ch}
+.review-label{color:var(--accent);border-left:2px solid currentColor;padding-left:14px;margin:0 0 22px;font-size:15px}
+.legal-body{grid-template-columns:24% 1fr;align-items:start;gap:8%;margin-top:44px}
+.contents{display:grid;position:sticky;top:30px;gap:8px;font-size:14px;color:#bbb}
+.contents a{padding-block:4px}
+.contents a:hover,.contents a:focus-visible{color:var(--accent)}
+.legal h2{font-size:30px;margin:40px 0 20px}
+.legal section:first-child h2{margin-top:0}
+.legal article p{line-height:1.75;color:#ccc;margin:0 0 18px}
+.legal article strong{color:var(--accent);font-weight:550}
+.legal h2.group{font-size:36px;padding:34px 0 0;border-top:1px solid #444;color:var(--accent)}
+.legal .document-links{margin-top:36px}
+@media(max-width:760px){
+ .legal{padding-block:36px}
+ .legal h1{font-size:clamp(22px,7vw,40px)}
+ .legal-body{display:block;margin-top:24px}
+ .contents{position:static;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+ .legal h2,.legal h2.group{font-size:clamp(21px,6.6vw,30px)}
+ .legal article p{line-height:1.65}
+}
+@page{size:A4;margin:18mm}
+@media print{
+ html,body,.legal, .legal *{background:white!important;color:black!important}
+ .site-header,.skip,footer,.legal button,.legal .contents,.legal .document-links{display:none}
+ .legal,.legal-body,.legal-intro{display:block;width:100%;padding:0;margin:0;border:0}
+ .legal{font:11pt/1.4 Arial,sans-serif}
+ .legal .review-label{font-size:11pt;margin-bottom:8pt}
+ .legal h1{font:bold 20pt/1.2 Arial,sans-serif;max-width:none;margin-bottom:8pt}
+ .legal h2,.legal h2.group,.legal section:first-child h2{font:bold 14pt/1.25 Arial,sans-serif;break-after:avoid;margin:14pt 0 7pt;padding:0;border:0}
+ .legal h2.group{font-size:17pt}
+ .legal article p{line-height:1.45;margin:0 0 7pt;widows:3;orphans:3}
+ .legal .mail{text-decoration:none}
+}
+.button[hidden]{display:none}
+@media(max-width:380px){
+ .about-heading::before{inset:-10px}
+ .benefits h3{font-size:21px}
+}
+@media print{
+ .legal h2.group{break-before:page}
+ .legal .text-link{display:none}
+}
