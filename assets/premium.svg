@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" fill="none">
+  <defs>
+    <linearGradient id="top" x2=".8" y2="1">
+      <stop stop-color="#494949"/><stop offset="1" stop-color="#262626"/>
+    </linearGradient>
+    <linearGradient id="left" x2=".3" y2="1">
+      <stop stop-color="#2e2e2e"/><stop offset="1" stop-color="#191919"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".6" y2="1">
+      <stop stop-color="#ffec91"/><stop offset="1" stop-color="#e4bd2d"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#d9b62b" stop-opacity=".21"/><stop offset="1" stop-color="#d9b62b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="104" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 0 104 56M104 0 0 56" stroke="#fff" stroke-opacity=".09"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="vignette"><ellipse cx="240" cy="210" rx="240" ry="180" fill="url(#fade)"/></mask>
+    <g id="cube" stroke="#737373" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M0 0 52 28 0 56-52 28Z" fill="url(#top)"/>
+      <path d="M-52 28 0 56V116L-52 88Z" fill="url(#left)"/>
+      <path d="M52 28 0 56V116L52 88Z" fill="#141414"/>
+    </g>
+    <path id="spark" d="M0-15Q1-1 13 0 1 1 0 15-1 1-13 0-1-1 0-15Z" fill="#e8c846"/>
+  </defs>
+  <path fill="url(#grid)" mask="url(#vignette)" d="M0 0H480V380H0Z"/>
+  <path d="M23 241 253 365M70 364 455 157M89 118 393 282M29 236 327 76" stroke="#af9333" stroke-opacity=".5" stroke-dasharray="4 6"/>
+  <g transform="translate(222 102)">
+    <use href="#cube" y="67"/><use href="#cube" x="-59" y="99"/><use href="#cube" x="59" y="99"/><use href="#cube" y="131"/>
+    <use href="#cube"/><use href="#cube" x="-59" y="32"/><use href="#cube" y="64"/>
+  </g>
+  <ellipse cx="281" cy="119" rx="136" ry="119" fill="url(#light)"/>
+  <path d="M229 118V165M333 118V165M281 146V193" stroke="#d9b62b" stroke-dasharray="4 5"/>
+  <g stroke="#ffe173" stroke-width="1.5" stroke-linejoin="round" transform="translate(281 30)">
+    <path d="M0 0 52 28 0 56-52 28Z" fill="url(#gold)"/>
+    <path d="M-52 28 0 56V116L-52 88Z" fill="#d9b62b"/>
+    <path d="M52 28 0 56V116L52 88Z" fill="#93731b"/>
+    <path transform="translate(-26 72) skewY(28)" d="M-12 0H12M0-12V12" stroke="#362905" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <use href="#spark" transform="translate(362 63)"/><use href="#spark" transform="translate(384 90) scale(.5)"/><use href="#spark" transform="translate(176 69) scale(.7)"/>
+</svg>
