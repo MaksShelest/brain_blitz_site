@@ -3,7 +3,7 @@ import argparse
 import re
 from pathlib import Path
 
-# Preview only. Confirm against the production public offer before enabling sales.
+# Approved launch price. Reconcile with production before enabling sales.
 PRICE_KOPECKS = 6900
 PAGES = ('index.html', 'en.html', 'premium.html', 'premium-en.html')
 ROOT = Path(__file__).resolve().parents[1]

@@ -197,7 +197,7 @@ footer .document-links a{margin:0}
 .legal h1{font-size:clamp(34px,4.5vw,58px);max-width:24ch;margin:0 0 20px}
 .legal-intro{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--line);padding-bottom:32px}
 .legal-intro p{margin:0;color:#bbb;max-width:65ch}
-.review-label{color:var(--accent);border-left:2px solid currentColor;padding-left:14px;margin:0 0 22px;font-size:15px}
+.legal-status{color:var(--accent);border-left:2px solid currentColor;padding-left:14px;margin:0 0 22px;font-size:15px}
 .legal-body{grid-template-columns:24% 1fr;align-items:start;gap:8%;margin-top:44px}
 .contents{display:grid;position:sticky;top:30px;gap:8px;font-size:14px;color:#bbb}
 .contents a{padding-block:4px}
@@ -222,19 +222,41 @@ footer .document-links a{margin:0}
  .site-header,.skip,footer,.legal button,.legal .contents,.legal .document-links{display:none}
  .legal,.legal-body,.legal-intro{display:block;width:100%;padding:0;margin:0;border:0}
  .legal{font:11pt/1.4 Arial,sans-serif}
- .legal .review-label{font-size:11pt;margin-bottom:8pt}
+ .legal .legal-status{font-size:11pt;margin-bottom:8pt}
  .legal h1{font:bold 20pt/1.2 Arial,sans-serif;max-width:none;margin-bottom:8pt}
  .legal h2,.legal h2.group,.legal section:first-child h2{font:bold 14pt/1.25 Arial,sans-serif;break-after:avoid;margin:14pt 0 7pt;padding:0;border:0}
- .legal h2.group{font-size:17pt}
- .legal article p{line-height:1.45;margin:0 0 7pt;widows:3;orphans:3}
- .legal .mail{text-decoration:none}
+ .legal h2.group{font-size:17pt;break-before:page}
+ .legal article p{line-height:1.38;margin:0 0 6pt;widows:3;orphans:3}
+ .legal .mail,.legal .inline-link{text-decoration:none}
+ .legal article>p:last-child{display:none}
 }
 .button[hidden]{display:none}
 @media(max-width:380px){
  .about-heading::before{inset:-10px}
  .benefits h3{font-size:21px}
 }
-@media print{
- .legal h2.group{break-before:page}
- .legal .text-link{display:none}
+
+/* Developer details */
+.seller {
+ width:100%;
+ display:flex;
+ align-items:baseline;
+ flex-wrap:wrap;
+ gap:8px 24px;
+ padding-top:20px;
+ border-top:1px solid var(--line);
+ color:#bdbdbd;
+ font-size:14px;
+ line-height:1.55;
+}
+.seller>span:first-child{color:var(--text)}
+.seller a.mail{margin-left:auto}
+.inline-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.inline-link:hover{color:var(--text)}
+@media(max-width:1050px){
+ .seller a.mail{margin-left:0}
+}
+@media(max-width:580px){
+ .seller{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ .seller .mail{justify-self:start}
 }
