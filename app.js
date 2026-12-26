@@ -6,6 +6,16 @@
  const states=puzzles.map(()=>({solved:false,revealed:false,hint:false,value:''}));
  let current=0;
  let language=document.documentElement.lang==='en'?'en':'ru';
+ // Keep bookmarks to the former home page sections working.
+ function followContactBookmark(){
+  const hash=location.hash;
+  if(hash!=='#contacts'&&hash!=='#seller')return false;
+  const page=language==='en'?'./contacts-en.html':'./contacts.html';
+  location.replace(page+(hash==='#seller'?'#seller':'#support'));
+  return true;
+ }
+ if(followContactBookmark())return;
+ window.addEventListener('hashchange',followContactBookmark);
  const messages={
   ru:{completed:'решена',answer:'Ваш ответ',next:'Далее',check:'Проверить',solved:'Решено',correct:'Верно! Ты нашёл ответ.',revealed:'Решение открыто. Попробуй следующую задачу.',ready:'Есть идея? Проверь её.',first:'К первой задаче',nextPuzzle:'Следующая задача',empty:'Введи ответ, чтобы проверить идею.',wrong:'Пока не сходится. Попробуй посмотреть иначе.',typing:'Проверь свою идею.'},
   en:{completed:'solved',answer:'Your answer',next:'Next',check:'Check',solved:'Solved',correct:'Correct! You found the answer.',revealed:'Solution revealed. Try the next puzzle.',ready:'Have an idea? Try it.',first:'Back to the first',nextPuzzle:'Next puzzle',empty:'Enter an answer to test your idea.',wrong:'Not quite. Try a different approach.',typing:'Test your idea.'}
