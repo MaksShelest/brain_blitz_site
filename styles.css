@@ -236,27 +236,72 @@ footer .document-links a{margin:0}
  .benefits h3{font-size:21px}
 }
 
-/* Developer details */
-.seller {
- width:100%;
- display:flex;
- align-items:baseline;
- flex-wrap:wrap;
- gap:8px 24px;
- padding-top:20px;
- border-top:1px solid var(--line);
- color:#bdbdbd;
- font-size:14px;
- line-height:1.55;
-}
-.seller>span:first-child{color:var(--text)}
-.seller a.mail{margin-left:auto}
+/* Support and legal navigation */
 .inline-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .inline-link:hover{color:var(--text)}
-@media(max-width:1050px){
- .seller a.mail{margin-left:0}
+.site-footer{
+ justify-content:space-between;
+ gap:12px 24px;
+ padding-block:22px;
+ font-size:14px;
+ font-weight:400;
+}
+.site-footer .footer-home{
+ display:inline-flex;
+ align-items:center;
+ gap:12px;
+ min-height:40px;
+ color:#ccc;
+}
+.footer-home::before{
+ content:"BB";
+ background:var(--accent);
+ color:var(--bg);
+ border-radius:8px;
+ padding:8px 6px;
+ font:600 15px/1 Jura,sans-serif;
+}
+.site-footer .document-links{gap:4px 24px;align-items:center}
+.site-footer .document-links a{
+ display:flex;
+ align-items:center;
+ min-height:40px;
+ line-height:1.45;
+ font-weight:400;
+ text-decoration:none;
+}
+.site-footer a:hover,.site-footer a:focus-visible{color:var(--accent)}
+.contact-page{max-width:1040px;padding-block:clamp(42px,6vw,84px)}
+.contact-page h1{font-size:clamp(34px,4.2vw,56px);text-wrap:balance}
+.contact-layout{
+ display:grid;
+ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+ gap:clamp(36px,8vw,108px);
+ margin:48px 0 56px;
+}
+.contact-layout section{border-top:1px solid #444;padding-top:24px}
+.contact-page,.contact-layout section{overflow-wrap:anywhere}
+.contact-layout h2{margin:0 0 18px;font-size:28px;font-weight:500;line-height:1.25}
+.contact-layout p{color:#bdbdbd;margin:0 0 16px}
+.contact-layout .button{margin-top:10px;text-align:center}
+.contact-layout #seller h2{font-size:22px;font-weight:400}
+.contact-layout #seller p{font-size:14px;font-weight:400;margin:6px 0}
+@media(max-width:760px){
+ .site-footer .document-links{column-gap:20px}
+ .contact-layout{grid-template-columns:minmax(0,1fr);margin:32px 0}
+ .contact-layout section{padding-top:20px}
+ .contact-page h1{font-size:clamp(24px,8vw,42px)}
 }
 @media(max-width:580px){
- .seller{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
- .seller .mail{justify-self:start}
+ .site-footer{gap:8px;padding-block:18px}
+ .site-footer .document-links{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  gap:0 12px;
+ }
+ .site-footer .document-links a:last-child{grid-column:1/-1}
+ .site-footer .document-links a{min-height:42px;width:fit-content}
+}
+@media(max-width:299px){
+ .site-footer .document-links{grid-template-columns:minmax(0,1fr)}
 }
