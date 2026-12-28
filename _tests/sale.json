@@ -1,0 +1,14 @@
+{
+  "currency": "RUB",
+  "game": "brain_blitz",
+  "generated_at": "2026-12-28T12:00:00Z",
+  "products": [
+    {"type":"hints","product_id":"hints_1","quantity":21,"price_minor":10990,"sort_order":5},
+    {"type":"premium","product_id":"premium_lifetime","intro_bonus_hints":10,"price_minor":6050,"base_minor":7100,"sort_order":0},
+    {"type":"hints","product_id":"hints_9","quantity":2,"price_minor":999,"sort_order":3}
+  ],
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sales_enabled": true,
+  "schema_version": 1,
+  "valid_until": "2026-12-28T12:00:30Z"
+}
