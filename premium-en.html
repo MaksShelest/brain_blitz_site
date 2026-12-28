@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
-  <title>Brain Blitz Premium — features and price</title>
-  <meta name="description" content="Unlock all puzzles marked Premium, including future puzzles that get the Premium label.">
+  <title>Brain Blitz Premium and hint packs</title>
+  <meta name="description" content="Brain Blitz Premium and separate hint packs for Android. Learn about one-time purchases, access recovery and refunds.">
   <link rel="icon" href="./assets/brain-blitz-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
+  <script defer src="./catalog.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#premium">Skip to Premium</a>
@@ -20,9 +21,10 @@
       <div>
         <p class="eyebrow"><span class="short-line"></span>FOR ANDROID</p>
         <h1 id="premium-title">Brain Blitz <span>Premium</span></h1>
-        <p class="lead">Unlock all puzzles marked Premium, including future puzzles that get the Premium label.</p>
-        <div class="price-line"><span data-price>69 ₽</span><div>Launch price<br>One-time payment, no subscription</div></div>
-        <p class="availability"><strong>Purchase not yet available</strong><br>You’ll be able to buy Premium only inside the game.</p>
+        <p class="lead">Get lifetime access to puzzles marked Premium, including future additions. The licence term is set out in the public offer.</p>
+        <p class="availability">Pay once. No subscription or automatic charges.<br>Purchases are made in the game only.</p>
+        <p id="catalog-status" role="status">Purchases are not available on this website. Check the game for current terms.</p>
+        <a class="text-link catalog-jump" href="#offers">Hint packs and prices</a>
         <a class="button primary" href="https://www.rustore.ru/catalog/app/com.DefaultCompany.BrainBlitz" target="_blank" rel="noopener noreferrer">View game on RuStore</a>
       </div>
       <img src="./assets/premium.svg" width="480" height="380" alt="">
@@ -30,19 +32,31 @@
     <section class="benefits" aria-label="How Premium works">
       <article>
         <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>
-        <h3>Pay once</h3>
-        <p>Once purchases open, sign in to your SKRAY account with Yandex ID. Check the account and order total in the game before paying via Robokassa.</p>
+        <h3>Brain Blitz only</h3>
+        <p>Premium applies only to Brain Blitz. It does not unlock paid content in other SKRAY games. You still unlock levels as you progress.</p>
       </article>
       <article>
         <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1.5 1-1.5 2-1.5 2h-5S9.5 15 8 14Z"/></svg>
-        <h3>A hint every day</h3>
-        <p>Sign in online and tap the claim button in the in-game shop. You get one free hint per account each day, resetting at midnight Moscow time. Missed hints don’t roll over.</p>
+        <h3>First purchase bonus</h3>
+        <p>Your first eligible Premium purchase may include up to 10 hints. Check your personal offer in the game before ordering. If compensation was already received or reserved, there is no second bonus.</p>
       </article>
       <article>
         <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2"/></svg>
         <h3>Switch devices</h3>
-        <p>Connect to the internet, sign in to the same SKRAY account using the same Yandex ID and tap Restore. Restoring Premium may not recover unsynced progress.</p>
+        <p>Go online, sign in to the same SKRAY account with Yandex ID and tap Restore. Restoring Premium does not guarantee recovery of unsynced progress.</p>
       </article>
+    </section>
+    <section class="offers" id="offers" aria-labelledby="packs-title">
+      <div>
+        <h2 id="packs-title">Hint packs</h2>
+        <p>Stuck on a puzzle? A hint can help you find the next step. Using a hint spends it from your balance.</p>
+        <p>Packs are linked to your SKRAY account. You can buy them more than once, even without Premium. The game shows the quantity and total price before payment.</p>
+      </div>
+      <div>
+        <h3>In-game offers</h3>
+        <p id="catalog-note">Check the game for current offers.</p>
+        <ul id="catalog-products"></ul>
+      </div>
     </section>
     <section class="support">
       <div>
@@ -55,15 +69,16 @@
         </div>
       </div>
       <div>
-        <h3 id="activation">When will I get access?</h3>
-        <p>Premium activates automatically once payment is confirmed, usually right away and no later than 24 hours after payment. Check your status in your profile.</p>
-        <h3 id="refunds">Charged twice or missing access?</h3>
-        <p>Don’t pay again. Check your connection and account, then tap Restore. If you still have no access after 24 hours, <a class="mail" href="./contacts-en.html#support">contact support</a>. You can also get in touch sooner.</p>
-        <p>To request a payment check or refund, include the date, amount and order number or a receipt with unnecessary personal details hidden. Never send card details or SMS codes.</p>
-        <p>We’ll refund any confirmed duplicate charge. If you don’t get access, you can request a refund or ask us to restore access. <a class="mail" href="./offer.html#section-6" hreflang="ru">Refund terms (RU)</a></p>
+        <h3>How do payments work?</h3>
+        <p>Sign in with Yandex ID and check your account, items and total in the game. Robokassa handles payment. Available payment methods are listed on the payment page.</p>
+        <h3 id="activation">When will I get my purchase?</h3>
+        <p>Premium activates automatically after confirmation, usually right away and no later than 24 hours after payment. Hints from packs are credited to your account balance after payment is confirmed.</p>
+        <p>Restoring access, buying again, reinstalling or changing devices does not entitle you to another bonus.</p>
+        <h3 id="refunds">Missing a purchase or need a refund?</h3>
+        <p>If Premium or hints are missing or you were charged twice, don’t pay again. Check your account and <a class="mail" href="./contacts-en.html#support">contact support</a>. You can write immediately, including to request a refund.</p>
+        <p>Include the date, amount and order number or a receipt with unnecessary personal details hidden. Never send card details or SMS codes. We’ll refund any confirmed duplicate charge. <a class="mail" href="./offer.html#section-6" hreflang="ru">Refund terms (RU)</a></p>
         <h3 id="offer">Price and licence</h3>
-        <p>You pay once, with no subscription or automatic charges. Price changes apply only to new orders. The amount stays the same for orders already placed.</p>
-        <p>Premium is for Brain Blitz only. It does not apply to other SKRAY games. The licence is valid worldwide until the exclusive right to the relevant intellectual property expires.</p>
+        <p>Products and prices may change for future orders. Existing orders keep their original terms. The Premium licence is valid worldwide until the exclusive right to the relevant intellectual property expires.</p>
         <p><a class="mail" href="./contacts-en.html#seller">Developer details</a></p>
       </div>
     </section>

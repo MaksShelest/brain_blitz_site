@@ -6,11 +6,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
-from price import ROOT, PAGES, refresh, formatted
+from price import ROOT, PAGES, check_catalog
 
 NOINDEX = ('offer.html', 'contacts.html', 'contacts-en.html')
 REQUIRED = (*PAGES, 'privacy.html', *NOINDEX)
 MARKERS = {
+    'устаревшее условие Premium': r'ежедневн|полноч|полуноч|каждый день|раз в день|подсказк\w* в день|\b(?:daily|midnight|every day|per day|once a day)\b',
     'незаполненное поле': r'\[(?:фио|инн|дата[^\]]*|указать[^\]]*|вставить[^\]]*)\]|\[placeholder\]|_{3,}|\{\{[^}]+\}\}|\b(?:TODO|TBD|FIXME|XXX)\b',
     'черновик': r'чернов|проект (?:для проверки|оферт|политик)|проект</title>|draft\b|требу[ею]т подтверждения|ещё не опубликована|not been published yet',
     'тестовый адрес': r'(?:https?:)?//(?:[^\s/"\']*[.\-])?(?:dev\d*|test|staging|sandbox|localhost|127\.0\.0\.1|0\.0\.0\.0)\b|(?:https?://|href=["\']|src=["\'])[^\s"\']*[/._-]dev(?:[/._:-]|\b)',
@@ -53,7 +54,7 @@ def check(root):
         if not (root / name).is_file():
             yield f'{name} отсутствует'
     try:
-        refresh(root)
+        check_catalog(root)
     except (OSError, ValueError) as error:
         yield str(error)
     # Compare against the public offer without storing personal details in this tool.
@@ -90,8 +91,8 @@ def check(root):
             plain = ' '.join(re.sub('<[^>]+>', '', text).split())
             if not re.search(r'ИНН\s*\d{12}\b', plain):
                 yield 'offer.html — проверьте ИНН плательщика НПД'
-            if f'Стартовая цена Premium — {formatted()}' not in plain:
-                yield 'offer.html — сверьте стартовую цену и версию оферты'
+            if 'href="./premium.html#offers"' not in source or 'Редакция ' not in plain:
+                yield 'offer.html — проверьте ссылку на предложения и редакцию оферты'
 
 
 if __name__ == '__main__':
